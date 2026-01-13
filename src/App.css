@@ -1,4 +1,10 @@
 .App {
   font-size: x-large;
   margin-left: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 30px;
 }
