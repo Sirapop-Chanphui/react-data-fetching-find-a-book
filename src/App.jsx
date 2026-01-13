@@ -1,6 +1,7 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 import axios from "axios"
+import { DebounceInput } from 'react-debounce-input'
 
 function App() {
   const [data, setData] = useState([])
@@ -9,26 +10,18 @@ function App() {
   async function searchBook(name){
     const res = await axios.get(`https://www.googleapis.com/books/v1/volumes?q=${name}`)
     setData(res.data.items || [])
-
   } 
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (userInput.trim()) {
-        searchBook(userInput);
-      } else {
-        setData([]);
-      }
-    }, 200);
-
-    return () => clearTimeout(timer);
+    searchBook(userInput);
   }, [userInput]);
 
-  console.log("data =",data)
   return (
     <div className="App">
       <h1>Find a Book</h1>
-      <input 
+      <DebounceInput 
+        minLength={2}
+        debounceTimeout={500}
         type="text"
         className="input-box"
         value={userInput}
